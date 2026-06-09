@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能成为我的恋人吗？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        .cat-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .question {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        button {
+            padding: 12px 32px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #agreeBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        #disagreeBtn {
+            background-color: #e9ecef;
+            color: #495057;
+            position: relative;
+        }
+        .success-page {
+            display: none;
+            text-align: center;
+        }
+        .success-page h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainPage">
+        <!-- 这里已经改成了本地图片地址，和你的cat.jpg对应 -->
+        <img src="cat.jpg" alt="猫咪表情包" class="cat-img">
+        <div class="question">能成为我的恋人吗？</div>
+        <div class="btn-group">
+            <button id="agreeBtn">同意</button>
+            <button id="disagreeBtn">不同意</button>
+        </div>
+    </div>
+
+    <div class="success-page" id="successPage">
+        <h1>我就知道你会同意！🥰</h1>
+        <p>以后请多指教啦~</p>
+    </div>
+
+    <script>
+        const agreeBtn = document.getElementById('agreeBtn');
+        const disagreeBtn = document.getElementById('disagreeBtn');
+        const mainPage = document.getElementById('mainPage');
+        const successPage = document.getElementById('successPage');
+
+        // 不同意按钮会跟着鼠标跑
+        disagreeBtn.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - disagreeBtn.offsetWidth - 100;
+            const maxY = window.innerHeight - disagreeBtn.offsetHeight - 100;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            disagreeBtn.style.position = 'absolute';
+            disagreeBtn.style.left = `${randomX}px`;
+            disagreeBtn.style.top = `${randomY}px`;
+        });
+
+        // 点击同意跳转到成功页面
+        agreeBtn.addEventListener('click', () => {
+            mainPage.style.display = 'none';
+            successPage.style.display = 'block';
+            document.body.style.backgroundColor = '#fff0f3';
+        });
+    </script>
+</body>
+</html>
